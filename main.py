@@ -13,11 +13,23 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Guard the contest rules: exactly one non-empty line, <= 200 chars."""
+    if not line or "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single non-empty line")
+    if len(line) > 200:
+        raise ValueError(f"entry is {len(line)} chars, limit is 200")
+    return line
+
+
 def main() -> None:
+    line = validate(LINE.strip())
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    with open(
+        os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="\n"
+    ) as f:
+        f.write(line + "\n")
 
 
 if __name__ == "__main__":
